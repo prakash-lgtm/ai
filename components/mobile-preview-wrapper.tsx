@@ -1,9 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Smartphone, Monitor } from "lucide-react";
+import { Monitor, Smartphone } from "lucide-react";
+import { useEffect, useState } from "react";
 
-export function MobilePreviewWrapper({ children }: { children: React.ReactNode }) {
+export function MobilePreviewWrapper({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [isMobileView, setIsMobileView] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -40,7 +44,11 @@ export function MobilePreviewWrapper({ children }: { children: React.ReactNode }
         className="fixed bottom-4 right-4 z-[9999] p-3 bg-zinc-800 hover:bg-zinc-700 text-white rounded-full shadow-lg transition-all hover:scale-105 active:scale-95"
         title={isMobileView ? "Switch to Desktop View" : "Simulate Mobile View"}
       >
-        {isMobileView ? <Monitor className="w-6 h-6" /> : <Smartphone className="w-6 h-6" />}
+        {isMobileView ? (
+          <Monitor className="w-6 h-6" />
+        ) : (
+          <Smartphone className="w-6 h-6" />
+        )}
       </button>
 
       {/* Main Content Area */}
@@ -55,8 +63,14 @@ export function MobilePreviewWrapper({ children }: { children: React.ReactNode }
         {isMobileView && (
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-zinc-950 dark:bg-zinc-800 rounded-b-xl z-50 pointer-events-none" />
         )}
-        
-        <div className={isMobileView ? "w-full h-full overflow-y-auto overflow-x-hidden bg-background" : "contents"}>
+
+        <div
+          className={
+            isMobileView
+              ? "w-full h-full overflow-y-auto overflow-x-hidden bg-background"
+              : "contents"
+          }
+        >
           {children}
         </div>
       </div>

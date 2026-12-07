@@ -1,5 +1,6 @@
-import * as React from "react";
 import { BrainCircuit, Zap } from "lucide-react";
+import type * as React from "react";
+import { ThreadList } from "@/components/assistant-ui/thread-list";
 import {
   Sidebar,
   SidebarContent,
@@ -10,7 +11,6 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { ThreadList } from "@/components/assistant-ui/thread-list";
 
 interface ThreadListSidebarProps extends React.ComponentProps<typeof Sidebar> {
   onSelectThread: (id: string) => void;
@@ -41,7 +41,8 @@ export function ThreadListSidebar({
                   width: 36,
                   height: 36,
                   borderRadius: "50%",
-                  background: "linear-gradient(135deg, rgba(96,165,250,0.9), rgba(167,139,250,0.9))",
+                  background:
+                    "linear-gradient(135deg, rgba(96,165,250,0.9), rgba(167,139,250,0.9))",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -51,9 +52,35 @@ export function ThreadListSidebar({
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="3" fill="white" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4" stroke="white" strokeWidth="1.5" fill="none" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4" stroke="white" strokeWidth="1.5" fill="none" transform="rotate(60 12 12)" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4" stroke="white" strokeWidth="1.5" fill="none" transform="rotate(120 12 12)" />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="10"
+                    ry="4"
+                    stroke="white"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="10"
+                    ry="4"
+                    stroke="white"
+                    strokeWidth="1.5"
+                    fill="none"
+                    transform="rotate(60 12 12)"
+                  />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="10"
+                    ry="4"
+                    stroke="white"
+                    strokeWidth="1.5"
+                    fill="none"
+                    transform="rotate(120 12 12)"
+                  />
                 </svg>
               </div>
               <div>
@@ -86,7 +113,10 @@ export function ThreadListSidebar({
 
       {/* Thread List */}
       <SidebarContent className="px-2 overflow-y-auto">
-        <ThreadList onSelectThread={onSelectThread} currentThreadId={currentThreadId} />
+        <ThreadList
+          onSelectThread={onSelectThread}
+          currentThreadId={currentThreadId}
+        />
       </SidebarContent>
 
       <SidebarRail />
@@ -118,7 +148,8 @@ export function ThreadListSidebar({
                     width: 32,
                     height: 32,
                     borderRadius: "0.5rem",
-                    background: "linear-gradient(135deg, rgba(34,197,94,0.3), rgba(96,165,250,0.3))",
+                    background:
+                      "linear-gradient(135deg, rgba(34,197,94,0.3), rgba(96,165,250,0.3))",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -128,14 +159,28 @@ export function ThreadListSidebar({
                   <Zap size={15} style={{ color: "#4ade80" }} />
                 </div>
                 <div>
-                  <p style={{ fontSize: "0.8rem", fontWeight: 600, color: "rgba(255,255,255,0.85)" }}>
+                  <p
+                    style={{
+                      fontSize: "0.8rem",
+                      fontWeight: 600,
+                      color: "rgba(255,255,255,0.85)",
+                    }}
+                  >
                     OpenRouter · Groq
                   </p>
-                  <p style={{ fontSize: "0.65rem", color: "rgba(255,255,255,0.35)" }}>
+                  <p
+                    style={{
+                      fontSize: "0.65rem",
+                      color: "rgba(255,255,255,0.35)",
+                    }}
+                  >
                     Llama 3.3 · 70B
                   </p>
                 </div>
-                <BrainCircuit size={13} style={{ color: "#a78bfa", marginLeft: "auto", opacity: 0.7 }} />
+                <BrainCircuit
+                  size={13}
+                  style={{ color: "#a78bfa", marginLeft: "auto", opacity: 0.7 }}
+                />
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>

@@ -1,15 +1,4 @@
 import {
-  ComposerAddAttachment,
-  ComposerAttachments,
-  UserMessageAttachments,
-} from "@/components/assistant-ui/attachment";
-import { MarkdownText } from "@/components/assistant-ui/markdown-text";
-import { Reasoning, ReasoningGroup } from "@/components/assistant-ui/reasoning";
-import { ToolFallback } from "@/components/assistant-ui/tool-fallback";
-import { TooltipIconButton } from "@/components/assistant-ui/tooltip-icon-button";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import {
   ActionBarMorePrimitive,
   ActionBarPrimitive,
   AuiIf,
@@ -19,8 +8,8 @@ import {
   MessagePrimitive,
   SuggestionPrimitive,
   ThreadPrimitive,
+  useAuiState,
 } from "@assistant-ui/react";
-import { useAuiState } from "@assistant-ui/react";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -35,6 +24,17 @@ import {
   SquareIcon,
 } from "lucide-react";
 import type { FC } from "react";
+import {
+  ComposerAddAttachment,
+  ComposerAttachments,
+  UserMessageAttachments,
+} from "@/components/assistant-ui/attachment";
+import { MarkdownText } from "@/components/assistant-ui/markdown-text";
+import { Reasoning, ReasoningGroup } from "@/components/assistant-ui/reasoning";
+import { ToolFallback } from "@/components/assistant-ui/tool-fallback";
+import { TooltipIconButton } from "@/components/assistant-ui/tooltip-icon-button";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const Thread: FC = () => {
   return (
@@ -199,13 +199,17 @@ const CustomErrorMessage: FC = () => {
   if (errorMessage.includes("URL scheme must be http or https")) {
     return (
       <div className="flex flex-col gap-1">
-        <span className="font-semibold text-red-500">Feature not available</span>
+        <span className="font-semibold text-red-500">
+          Feature not available
+        </span>
         <span>Its feature currently not avilabe yet</span>
       </div>
     );
   }
 
-  return <ErrorPrimitive.Message className="aui-message-error-message line-clamp-2" />;
+  return (
+    <ErrorPrimitive.Message className="aui-message-error-message line-clamp-2" />
+  );
 };
 
 const MessageError: FC = () => {

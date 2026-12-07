@@ -13,8 +13,9 @@ async function main() {
     const userCount = await prisma.user.count();
     console.log("Connection successful!");
     console.log("Current User count:", userCount);
-    
-    const tables = await prisma.$queryRaw`SELECT name FROM sqlite_master WHERE type='table'`;
+
+    const tables =
+      await prisma.$queryRaw`SELECT name FROM sqlite_master WHERE type='table'`;
     console.log("Tables found:", tables);
   } catch (error) {
     console.error("Database check failed:", error);

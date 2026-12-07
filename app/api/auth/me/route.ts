@@ -1,6 +1,6 @@
-import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   try {
@@ -9,18 +9,15 @@ export async function GET() {
       return NextResponse.json({ user: null });
     }
 
-    // Try to get prisma, but handle failure
-    let client;
-    try {
-      client = prisma;
-      if (!client) throw new Error("Prisma client not initialized");
-    } catch (e: any) {
-      console.error("Me API database error:", e);
-      return NextResponse.json({ user: session, error: "Database not available" });
+    if (!prisma) {
+      return NextResponse.json(
+        { user: null, error: "Database not available" },
+        { status: 503 },
+      );
     }
 
-    const user = await client.user.findUnique({
-      where: { id: session.userId as string },
+    const user = await prisma.user.findUnique({
+      where: { id: session.userId },
       select: {
         id: true,
         email: true,
@@ -29,8 +26,11 @@ export async function GET() {
     });
 
     return NextResponse.json({ user });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Me API error:", error);
-    return NextResponse.json({ user: null, error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { user: null, error: "Failed to load user profile" },
+      { status: 500 },
+    );
   }
 }

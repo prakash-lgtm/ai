@@ -1,9 +1,9 @@
 "use client";
 
+import { Loader2, MessageSquare, PlusIcon, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PlusIcon, MessageSquare, Trash2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Thread {
@@ -17,7 +17,10 @@ interface ThreadListProps {
   currentThreadId: string | null;
 }
 
-export const ThreadList: React.FC<ThreadListProps> = ({ onSelectThread, currentThreadId }) => {
+export const ThreadList: React.FC<ThreadListProps> = ({
+  onSelectThread,
+  currentThreadId,
+}) => {
   const [threads, setThreads] = useState<Thread[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -45,10 +48,10 @@ export const ThreadList: React.FC<ThreadListProps> = ({ onSelectThread, currentT
   const handleDeleteThread = async (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     if (!confirm("Delete this conversation?")) return;
-    
+
     try {
       await fetch(`/api/threads/${id}`, { method: "DELETE" });
-      setThreads(threads.filter(t => t.id !== id));
+      setThreads(threads.filter((t) => t.id !== id));
       if (currentThreadId === id) {
         onSelectThread("new");
       }
@@ -74,11 +77,13 @@ export const ThreadList: React.FC<ThreadListProps> = ({ onSelectThread, currentT
         variant="outline"
         className={cn(
           "w-full h-11 justify-start gap-3 rounded-xl border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-white hover:text-white transition-all mb-4",
-          !currentThreadId && "border-blue-500/50 bg-blue-500/10"
+          !currentThreadId && "border-blue-500/50 bg-blue-500/10",
         )}
       >
         <PlusIcon className="w-4 h-4 text-blue-400" />
-        <span className="text-xs font-bold uppercase tracking-widest">New Protocol</span>
+        <span className="text-xs font-bold uppercase tracking-widest">
+          New Protocol
+        </span>
       </Button>
 
       {threads.length === 0 ? (
@@ -96,21 +101,29 @@ export const ThreadList: React.FC<ThreadListProps> = ({ onSelectThread, currentT
               onClick={() => onSelectThread(thread.id)}
               className={cn(
                 "group relative flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer transition-all border border-transparent",
-                currentThreadId === thread.id 
-                  ? "bg-white/[0.07] border-white/10 shadow-lg" 
-                  : "hover:bg-white/[0.04]"
+                currentThreadId === thread.id
+                  ? "bg-white/[0.07] border-white/10 shadow-lg"
+                  : "hover:bg-white/[0.04]",
               )}
             >
-              <div className={cn(
-                "w-1.5 h-1.5 rounded-full shrink-0",
-                currentThreadId === thread.id ? "bg-blue-400 animate-pulse" : "bg-white/10"
-              )} />
-              
+              <div
+                className={cn(
+                  "w-1.5 h-1.5 rounded-full shrink-0",
+                  currentThreadId === thread.id
+                    ? "bg-blue-400 animate-pulse"
+                    : "bg-white/10",
+                )}
+              />
+
               <div className="flex-1 min-w-0">
-                <p className={cn(
-                  "text-[11px] font-bold truncate tracking-wide",
-                  currentThreadId === thread.id ? "text-white" : "text-gray-400"
-                )}>
+                <p
+                  className={cn(
+                    "text-[11px] font-bold truncate tracking-wide",
+                    currentThreadId === thread.id
+                      ? "text-white"
+                      : "text-gray-400",
+                  )}
+                >
                   {thread.title || "Quantum Session"}
                 </p>
                 <p className="text-[9px] text-gray-600 font-medium">
@@ -118,7 +131,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({ onSelectThread, currentT
                 </p>
               </div>
 
-              <button 
+              <button
                 onClick={(e) => handleDeleteThread(e, thread.id)}
                 className="opacity-0 group-hover:opacity-100 p-1.5 hover:bg-red-500/10 rounded-lg text-gray-500 hover:text-red-400 transition-all"
               >
